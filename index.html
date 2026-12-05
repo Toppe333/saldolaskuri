@@ -32,10 +32,12 @@ img{max-width:100%}
   --run:#0b7a66; --run-soft:#d3ece6;
   --lift:#c2531b; --lift-soft:#f5e0d3;
   --gold:#a87c0c; --gold-soft:#f3e7c2;
+  --body:#1f2d3a; --prop:#9aa7b3; --breath:#1f7fb8;
   --on-accent:#ffffff;
   --shadow:0 1px 2px rgba(21,33,44,.06),0 6px 20px -8px rgba(21,33,44,.14);
   --font-display:"Big Shoulders Display","Arial Narrow","Helvetica Neue",sans-serif;
   --font-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:var(--font-display); --text:var(--font-body);
   --bar-h:210px; --cap-at:70%; --over-zone:30%;
 }
 @media (prefers-color-scheme: dark){
@@ -44,6 +46,7 @@ img{max-width:100%}
     --run:#3cc6aa; --run-soft:#143832;
     --lift:#f28c52; --lift-soft:#3b2416;
     --gold:#f0c24b; --gold-soft:#3a3015;
+    --body:#dfe7ee; --prop:#4a5866; --breath:#6cc0f0;
     --on-accent:#0e141a;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -10px rgba(0,0,0,.6);
     color-scheme:dark;
@@ -54,6 +57,7 @@ img{max-width:100%}
   --run:#3cc6aa; --run-soft:#143832;
   --lift:#f28c52; --lift-soft:#3b2416;
   --gold:#f0c24b; --gold-soft:#3a3015;
+  --body:#dfe7ee; --prop:#4a5866; --breath:#6cc0f0;
   --on-accent:#0e141a;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -10px rgba(0,0,0,.6);
   color-scheme:dark;
@@ -167,6 +171,68 @@ footer{display:flex;justify-content:center;margin-top:14px}
 .toast span{font-size:14px;font-weight:600;min-width:0}
 .toast button{appearance:none;border:0;background:var(--bg);color:var(--ink);font:inherit;font-weight:700;font-size:13px;padding:8px 12px;border-radius:10px;cursor:pointer;flex:none}
 
+/* ---------- pikatreeni: button on the main screen + confirm dialog ---------- */
+.wo-entry{--c:var(--lift);margin-top:0}
+.wo-entry .add{font-family:var(--font-display);font-weight:800;font-size:24px;letter-spacing:.04em;text-transform:uppercase;padding:14px 12px;border-radius:16px}
+.ghost-btn{appearance:none;flex:1;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;font:inherit;font-weight:700;font-size:16px;padding:13px 12px;cursor:pointer;touch-action:manipulation}
+.ask{position:fixed;inset:0;z-index:8;background:rgba(8,12,16,.5);display:grid;place-items:center;padding:24px}
+.ask-box{--c:var(--lift);width:min(340px,100%);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 18px 18px;box-shadow:0 20px 50px -12px rgba(0,0,0,.5)}
+.ask-box p{margin:0 0 18px;text-align:center;font-family:var(--font-display);font-weight:800;font-size:28px;line-height:1.05;text-transform:uppercase}
+.ask-actions{display:flex;gap:8px}
+.ask.enter .ask-box{animation:appear .35s cubic-bezier(.3,1.6,.5,1)}
+.wo-fin{--c:var(--lift);--c-soft:var(--lift-soft);display:flex;flex-direction:column;gap:4px}
+.wo-fin .adder-actions{margin-top:10px}
+
+/* ---------- pikatreeni: full-screen move view ---------- */
+.wo{position:fixed;inset:0;z-index:4;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.wo-in{max-width:560px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px;min-height:100%}
+.wo-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wo-kicker{font-family:var(--font-display);font-weight:800;font-size:26px;line-height:1;text-transform:uppercase}
+.wo-kicker span{color:var(--lift)}
+.wo-prog{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.wo-prog i{height:6px;border-radius:99px;background:var(--track)}
+.wo-prog i.done{background:var(--lift)}
+.wo-prog i.now{background:linear-gradient(90deg,var(--lift) 50%,var(--track) 50%)}
+.wo .card{padding:14px}
+.wo h2{font-size:17px;margin:0 0 6px}
+.wo-name{font-family:var(--font-display);font-weight:800;font-size:28px!important;line-height:1.05;text-transform:uppercase;text-wrap:balance}
+.wo .seg{display:grid;gap:4px;background:var(--track);border-radius:12px;padding:4px}
+.wo .seg button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:14px;min-height:44px;border-radius:9px;cursor:pointer;padding:4px 6px;line-height:1.15}
+.wo .seg.parts{margin-top:6px;grid-template-columns:1fr 1fr}
+.wo .seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.stage{position:relative;height:clamp(240px,60vw,330px);margin-top:10px}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.phase{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-top:6px}
+.phase b{font-family:var(--font-display);font-weight:800;font-size:38px;line-height:1;text-transform:uppercase;color:var(--lift);font-variant-numeric:tabular-nums}
+.phase b.in{color:var(--breath)}
+.phase b.big{font-size:64px}
+.phase span{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.phase span strong{font-family:var(--font-display);font-size:30px;color:var(--ink)}
+.cue{margin:10px 0 0;font-size:15px}
+.ctrl{display:flex;align-items:center;gap:12px;margin-top:8px}
+.play{appearance:none;flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--lift);color:var(--on-accent);display:grid;place-items:center;cursor:pointer}
+.play svg{width:20px;height:20px}
+.ctrl input[type=range]{flex:1;height:44px;--c:var(--lift);--pct:0%}
+.ctrl input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--track)}
+.ctrl input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-9px}
+.ctrl input[type=range]::-moz-range-track{height:6px;background:var(--track)}
+.ctrl label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wo ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.wo ol li::marker{color:var(--lift);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:18px;height:6px;border-radius:3px;background:var(--lift);flex:none}
+.sw.ghost{background:var(--body);opacity:.18}
+.sw.dot{background:none;border-top:3px dotted var(--lift);height:0;opacity:.7}
+.sw.breath{background:none;border-top:3px dotted var(--breath);height:0}
+.dose{position:absolute;top:0;left:0;z-index:1;padding:3px 11px;border-radius:99px;background:var(--track);color:var(--ink);font-size:14px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stagemsg{position:absolute;top:0;right:0;z-index:1;font-family:var(--font-display);font-weight:800;font-size:30px;line-height:1;text-transform:uppercase;color:var(--lift);opacity:0;transition:opacity .15s}
+.stagemsg.on{opacity:1}
+.stagemsg.long{font-size:19px;max-width:58%;text-align:right;line-height:1.1}
+.wo-bar{position:sticky;bottom:0;margin-top:auto;padding:16px 0 calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,var(--bg) 22%);display:flex;flex-direction:column;gap:6px}
+.wo-bar .add{--c:var(--lift);padding:15px 12px;font-size:17px}
+body.wo-open{overflow:hidden}
+
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
 
 @media (max-width:360px){.num{font-size:40px}:root{--bar-h:190px}}
@@ -188,6 +254,8 @@ footer{display:flex;justify-content:center;margin-top:14px}
     <div class="cols" id="cols"></div>
   </section>
 
+  <div class="adder-actions wo-entry"><button class="add" id="wo-btn" type="button">Pikatreeni</button></div>
+
   <div id="adders" style="display:flex;flex-direction:column;gap:12px"></div>
 
   <div class="redeem-box">
@@ -202,6 +270,63 @@ footer{display:flex;justify-content:center;margin-top:14px}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-text"></span><button type="button" id="undo">Kumoa</button></div>
+
+<div class="wo" id="wo" hidden role="dialog" aria-modal="true" aria-labelledby="wo-title">
+  <div class="wo-in">
+    <div class="wo-top"><div class="wo-kicker" id="wo-kicker">Liike <span>1</span> / 4</div></div>
+    <div class="wo-prog" id="wo-prog"><i></i><i></i><i></i><i></i></div>
+    <div id="wo-move" style="display:flex;flex-direction:column;gap:12px">
+    <section class="card" aria-label="Liikeanimaatio">
+      <h2 class="wo-name" id="wo-title"></h2>
+      <div class="seg parts" role="group" aria-label="Vaihe" id="parts" hidden></div>
+      <div class="stage">
+        <div class="dose" id="dose"></div>
+        <div class="stagemsg" id="stageMsg" aria-live="polite"></div>
+        <svg id="svg" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <g id="world">
+            <line id="floor" stroke="var(--line)" stroke-width=".012" stroke-linecap="round"/>
+            <ellipse id="shadow" fill="var(--body)" opacity=".08"/>
+            <path id="trail" fill="none" stroke="var(--lift)" stroke-width=".014" stroke-dasharray=".001 .035" stroke-linecap="round" opacity=".7"/>
+            <g id="ghost" opacity=".14"></g>
+            <g id="back"></g>
+            <g id="live"></g>
+            <g id="front"></g>
+          </g>
+        </svg>
+      </div>
+      <div class="phase" id="phaseRow"><b id="phase"></b><span id="tempo"></span></div>
+      <p class="cue" id="cue"></p>
+      <div class="ctrl">
+        <button class="play" id="play" type="button" aria-label="Pysäytä"></button>
+        <label for="scrub">Liikkeen kohta</label>
+        <input type="range" id="scrub" min="0" max="1000" value="0">
+      </div>
+      <div class="legend" id="legend"></div>
+    </section>
+    <section class="card">
+      <h2 id="stepsTitle">Näin teet</h2>
+      <ol id="steps"></ol>
+    </section>
+    </div>
+    <section class="card wo-fin" id="wo-fin" hidden>
+      <div class="adder-top"><label for="wo-range">Treenin kesto</label><output id="wo-out">10 min</output></div>
+      <input type="range" id="wo-range" min="1" max="60" step="1" value="10">
+      <div class="ticks"><span>1</span><span>15</span><span>30</span><span>45</span><span>60 min</span></div>
+      <div class="adder-actions">
+        <button class="step" type="button" data-d="-1" aria-label="Vähennä minuutti">−</button>
+        <button class="step" type="button" data-d="1" aria-label="Lisää minuutti">+</button>
+        <button class="add" id="wo-credit" type="button">Vahvista</button>
+      </div>
+    </section>
+    <div class="wo-bar" id="wo-bar">
+      <button class="add" id="wo-mark" type="button">Valmis</button>
+    </div>
+  </div>
+</div>
+<div class="ask" id="ask" hidden role="alertdialog" aria-modal="true" aria-labelledby="ask-text">
+  <div class="ask-box"><p id="ask-text"></p><div class="ask-actions"><button class="ghost-btn" id="ask-no" type="button">Peruuta</button><button class="add" id="ask-yes" type="button">OK</button></div></div>
+</div>
+<script src="liikkeet.js"></script>
 
 <template id="col-tpl">
   <div class="col">
@@ -239,21 +364,28 @@ footer{display:flex;justify-content:center;margin-top:14px}
     {key:'lift',name:'Puntit',cap:60, seg:15,max:60, label:'Punttitreeni',ticks:['0','15','30','45','60 min'],into:'puntteihin'}
   ];
   const KEY='saldolaskuri.v1';
+  const WO_N=4;
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- storage ---------- */
   function load(){
-    const base={run:0,lift:0,redeemed:0,slider:{run:30,lift:30}};
+    const base={run:0,lift:0,redeemed:0,slider:{run:30,lift:30},wo:null};
     try{
       const s=JSON.parse(localStorage.getItem(KEY));
       if(s&&typeof s==='object'){
-        return {run:+s.run||0,lift:+s.lift||0,redeemed:+s.redeemed||0,slider:Object.assign({},base.slider,s.slider||{})};
+        return {run:+s.run||0,lift:+s.lift||0,redeemed:+s.redeemed||0,slider:Object.assign({},base.slider,s.slider||{}),wo:loadWo(s.wo)};
       }
     }catch(e){}
     return base;
   }
+  // pikatreeni: {moves:[4 keys], done:0..4, at:start time ms}. While it exists, every balance change is locked.
+  function loadWo(w){
+    if(!w||typeof w!=='object'||!Array.isArray(w.moves)||w.moves.length!==WO_N)return null;
+    return {moves:w.moves.map(String),done:Math.min(WO_N,Math.max(0,w.done|0)),at:+w.at||Date.now()};
+  }
   function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
   let state=load();
+  const locked=()=>!!state.wo;
 
   /* ---------- helpers ---------- */
   const fmt=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
@@ -370,9 +502,10 @@ footer{display:flex;justify-content:center;margin-top:14px}
     const u=ui[c.key],v=+u.range.value;
     u.range.style.setProperty('--pct',(v/c.max*100)+'%');
     u.out.textContent=fmtLong(v);
-    u.add.textContent=v?'Lisää '+fmtLong(v):'Valitse kesto';
-    u.add.setAttribute('aria-label',v?'Lisää '+fmtLong(v)+' '+c.into:'Valitse kesto');
-    u.add.disabled=!v;
+    const lk=locked();
+    u.add.textContent=lk?'Lukossa':v?'Lisää '+fmtLong(v):'Valitse kesto';
+    u.add.setAttribute('aria-label',lk?'Lukossa pikatreenin ajan':v?'Lisää '+fmtLong(v)+' '+c.into:'Valitse kesto');
+    u.add.disabled=!v||lk;
   }
 
   /* ---------- render ---------- */
@@ -380,6 +513,7 @@ footer{display:flex;justify-content:center;margin-top:14px}
   const fullCount=(s=state)=>COUNTERS.filter(c=>isFull(c,s)).length;
   const ready=()=>fullCount()===COUNTERS.length;
   const panel=document.getElementById('panel'),banner=document.getElementById('banner');
+  const resetBtn=document.getElementById('reset');
   const redeemBtn=document.getElementById('redeem'),redeemSmall=document.getElementById('redeem-small'),redeemNote=document.getElementById('redeem-note');
 
   function tweenNum(c){
@@ -407,19 +541,24 @@ footer{display:flex;justify-content:center;margin-top:14px}
       u.badge.hidden=!full;
       u.status.innerHTML=!full?'Puuttuu '+fmtLong(c.cap-bal):bal>c.cap?'<b>+'+fmtLong(bal-c.cap)+'</b> yli katon':'<b>Katto täynnä</b>';
     });
-    const r=ready();
+    const lk=locked(),r=ready()&&!lk;
+    COUNTERS.forEach(syncSlider);
     panel.classList.toggle('both',r);
     banner.hidden=!r;
     redeemBtn.disabled=!r;
     redeemBtn.classList.toggle('ready',r);
-    redeemSmall.textContent=r?'Pidä pohjassa':'Täytä molemmat saldot';
-    if(r){
+    redeemSmall.textContent=lk?'Lukossa pikatreenin ajan':r?'Pidä pohjassa':'Täytä molemmat saldot';
+    resetBtn.disabled=lk;resetBtn.hidden=lk;
+    if(lk){
+      redeemNote.textContent='Saldoja ei voi muuttaa, ennen kuin pikatreeni on tehty ja sen kesto kirjattu.';
+    }else if(r){
       redeemNote.textContent='Lunastus vähentää katot saldoista. Katon ylittävä osa jää talteen.';
     }else{
       const miss=COUNTERS.filter(c=>!isFull(c)).map(c=>c.name.toLowerCase()+' '+fmtLong(c.cap-state[c.key]));
       redeemNote.textContent='Vielä puuttuu: '+miss.join(', ')+'.';
     }
     document.getElementById('tally').textContent=state.redeemed+'×';
+    renderWo();
   }
 
   function restart(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
@@ -455,8 +594,13 @@ footer{display:flex;justify-content:center;margin-top:14px}
   const snap=()=>({run:state.run,lift:state.lift,redeemed:state.redeemed});
 
   function add(c){
-    const u=ui[c.key],v=+u.range.value;
-    if(!v)return;
+    const v=+ui[c.key].range.value;
+    if(!v||locked())return;
+    credit(c,v,c.name+' +'+fmtLong(v));
+  }
+  // adds v minutes to counter c with the usual effects; msg is the toast when no ceiling was reached
+  function credit(c,v,msg){
+    const u=ui[c.key];
     const prev=snap(),wasFull=isFull(c),prevCount=fullCount();
     state[c.key]+=v;
     save();render();
@@ -475,12 +619,12 @@ footer{display:flex;justify-content:center;margin-top:14px}
       toast(c.name+': katto täynnä!',prev);
     }else{
       haptic('add');
-      toast(c.name+' +'+fmtLong(v),prev);
+      toast(msg,prev);
     }
   }
 
   function redeem(){
-    if(!ready())return;
+    if(!ready()||locked())return;
     const prev=snap();
     COUNTERS.forEach(c=>{state[c.key]-=c.cap});
     state.redeemed++;
@@ -501,7 +645,7 @@ footer{display:flex;justify-content:center;margin-top:14px}
   let holdRaf=0,holdStart=0,drainRaf=0,curP=0,nextTick=0;
   function setP(p){curP=p;redeemBtn.style.setProperty('--p',p)}
   function holdBegin(e){
-    if(!ready()||holdRaf)return;
+    if(!ready()||locked()||holdRaf)return;
     if(e&&e.preventDefault)e.preventDefault();
     cancelAnimationFrame(drainRaf);drainRaf=0;
     haptic('light');
@@ -537,8 +681,9 @@ footer{display:flex;justify-content:center;margin-top:14px}
   redeemBtn.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' ')holdEnd()});
 
   /* reset */
-  const resetBtn=document.getElementById('reset');let resetTimer=0;
+  let resetTimer=0;
   resetBtn.addEventListener('click',()=>{
+    if(locked())return;
     if(!resetBtn.classList.contains('armed')){
       resetBtn.classList.add('armed');resetBtn.textContent='Paina uudelleen nollataksesi';
       resetTimer=setTimeout(disarm,3000);return;
@@ -559,15 +704,98 @@ footer{display:flex;justify-content:center;margin-top:14px}
     clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toastEl.classList.remove('show');undoSnap=null},5000);
   }
   document.getElementById('undo').addEventListener('click',()=>{
-    if(!undoSnap)return;
+    if(!undoSnap||locked())return;
     state.run=undoSnap.run;state.lift=undoSnap.lift;state.redeemed=undoSnap.redeemed;
     undoSnap=null;save();render();haptic('light');
     toastText.textContent='Kumottu';
     clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove('show'),1500);
   });
 
+
+  /* ---------- pikatreeni ---------- */
+  // "Pikatreeni" asks once, then draws 4 random moves and opens the first one straight away. Each move is closed with
+  // "Valmis" (confirmed, final) and the next one opens. After the last, a slider asks the real duration, which is added
+  // to Puntit. No re-draw, no cancel and no way out of the view before that: the workout is stored with the balances,
+  // so a closed app reopens straight into it, and every balance change stays locked meanwhile.
+  const L=window.Liikkeet;
+  const $=id=>document.getElementById(id);
+  const woEl=$('wo'),woRange=$('wo-range'),woBtn=$('wo-btn');
+  const LIFT=COUNTERS.find(c=>c.key==='lift');
+
+  // small confirm dialog: resolves true on OK
+  const askEl=$('ask');
+  function ask(text){
+    return new Promise(res=>{
+      $('ask-text').textContent=text;askEl.hidden=false;restart(askEl,'enter');$('ask-yes').focus();
+      const done=v=>{askEl.hidden=true;$('ask-yes').onclick=$('ask-no').onclick=null;res(v)};
+      $('ask-yes').onclick=()=>done(true);$('ask-no').onclick=()=>done(false);
+    });
+  }
+
+  function renderWo(){woBtn.disabled=!L}
+
+  woBtn.addEventListener('click',async()=>{
+    if(locked()){openWo();return}
+    if(!L)return;
+    haptic('light');
+    if(!await ask('Aloitetaanko pikatreeni?')||locked())return;
+    const pool=L.keys.slice();
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+    state.wo={moves:pool.slice(0,WO_N),done:0,at:Date.now()};
+    // an undo offered just before the start must not slip past the lock
+    undoSnap=null;clearTimeout(toastTimer);toastEl.classList.remove('show');
+    save();render();haptic('add');openWo();
+  });
+
+  function openWo(){
+    const w=state.wo;if(!w)return;
+    const fin=w.done>=WO_N;
+    woEl.hidden=false;document.body.classList.add('wo-open');woEl.scrollTop=0;
+    [...$('wo-prog').children].forEach((el,i)=>el.className=i<w.done?'done':i===w.done?'now':'');
+    $('wo-move').hidden=fin;$('wo-bar').hidden=fin;$('wo-fin').hidden=!fin;
+    if(fin){
+      $('wo-kicker').innerHTML='Pikatreeni <span>tehty</span>';
+      if(L)L.stop();
+      woRange.value=Math.min(60,Math.max(1,Math.round((Date.now()-w.at)/60000)));syncWoRange();
+      return;
+    }
+    const k=w.moves[w.done];
+    $('wo-kicker').innerHTML='Liike <span>'+(w.done+1)+'</span> / '+WO_N;
+    $('wo-title').textContent=L?L.name(k):k;
+    if(L)L.show(k);
+  }
+  function closeWo(){woEl.hidden=true;document.body.classList.remove('wo-open');if(L)L.stop()}
+
+  $('wo-mark').addEventListener('click',async()=>{
+    const w=state.wo;if(!w||w.done>=WO_N)return;
+    haptic('light');
+    if(!await ask('Liike valmis?')||state.wo!==w)return;
+    w.done++;save();haptic(w.done<WO_N?'add':'both');
+    openWo();
+  });
+
+  function syncWoRange(){
+    const v=+woRange.value;
+    woRange.style.setProperty('--pct',((v-1)/59*100)+'%');
+    $('wo-out').textContent=fmtLong(v);
+    $('wo-credit').textContent='Vahvista '+fmtLong(v);
+  }
+  woRange.addEventListener('input',syncWoRange);
+  $('wo-fin').querySelectorAll('.step').forEach(b=>b.addEventListener('click',()=>{
+    woRange.value=Math.min(60,Math.max(1,+woRange.value+ +b.dataset.d));syncWoRange();
+    try{navigator.vibrate&&navigator.vibrate(5)}catch(e){}
+  }));
+  $('wo-credit').addEventListener('click',()=>{
+    const w=state.wo;if(!w||w.done<WO_N)return;
+    const v=+woRange.value;if(!v)return;
+    state.wo=null;closeWo();
+    credit(LIFT,v,'Pikatreeni: puntit +'+fmtLong(v));
+    ui.lift.col.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+  });
+
   COUNTERS.forEach(c=>{ui[c.key].shown=state[c.key];ui[c.key].num.textContent=fmt(state[c.key])});
   render();
+  if(state.wo)openWo();
 })();
 </script>
 <script>

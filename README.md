@@ -7,7 +7,8 @@ Lenkki- ja punttisaldojen laskuri puhelimeen.
 - Saldot voivat mennä katon yli. Katon yläpuolinen osa näkyy palkissa tiivistyvällä asteikolla.
 - **Lunasta** aukeaa, kun molemmat saldot ovat katossa. Lunastus vaatii 2,3 sekunnin yhtäjaksoisen painalluksen ja vähentää katot saldoista, joten ylijäämä jää talteen.
 - Jokaisen lisäyksen, lunastuksen ja nollauksen voi kumota viiden sekunnin ajan.
-- Tiedot tallentuvat selaimen local storageen (`saldolaskuri.v1`).
+- **Pikatreeni**-nappi kysyy vahvistuksen, arpoo neljä liikettä (20 liikkeen joukosta) ja avaa suoraan ensimmäisen liikkeen animaation. Valmis-nappi (vahvistetaan) vie seuraavaan liikkeeseen. Viimeisen jälkeen näytetään slideri, jolla kirjataan treenin todellinen kesto (1–60 min) Puntteihin.
+- Arvottua treeniä ei voi vaihtaa, perua eikä liikenäkymää sulkea ennen keston kirjausta. Sen ajan kaikki saldomuutokset ovat lukossa. Kesken oleva treeni tallentuu saldojen mukana, joten suljettu sovellus avautuu suoraan kesken jääneeseen liikkeeseen.
 
 ## Käyttö puhelimessa
 
@@ -27,6 +28,7 @@ Huom: iPhonella kotinäytön sovelluksella on oma tallennustilansa. Safarissa ke
 
 ## Tiedostot
 
-- `index.html` – koko sovellus (HTML, CSS ja JS samassa tiedostossa)
+- `index.html` – sovellus (HTML, CSS ja JS samassa tiedostossa)
+- `liikkeet.js` – pikatreenin liikkeet ja niiden animaatiot (hahmot piirretään koodilla SVG:nä)
 - `manifest.webmanifest`, `icons/` – kotinäytön asennus
 - `sw.js` – offline-tuki

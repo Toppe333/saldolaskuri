@@ -1,7 +1,7 @@
 // Offline support. The page itself is fetched network-first so new versions arrive
 // automatically; the cached copy is used only when there is no connection.
-const CACHE = 'saldolaskuri-v1';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/apple-touch-icon.png'];
+const CACHE = 'saldolaskuri-v2';
+const ASSETS = ['./', './index.html', './liikkeet.js', './manifest.webmanifest', './icons/icon-192.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
