@@ -756,7 +756,8 @@ body.wo-open{overflow:hidden}
     if(fin){
       $('wo-kicker').innerHTML='Pikatreeni <span>tehty</span>';
       if(L)L.stop();
-      woRange.value=Math.min(60,Math.max(1,Math.round((Date.now()-w.at)/60000)));syncWoRange();
+      // preset: the planned durations of the four moves added up; the user can still adjust it
+      woRange.value=Math.min(60,Math.max(1,w.moves.reduce((a,k)=>a+(L?L.min(k):0),0)||10));syncWoRange();
       return;
     }
     const k=w.moves[w.done];

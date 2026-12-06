@@ -52,30 +52,12 @@ function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const
 const LEG=(cls,t,style)=>'<span><i class="sw '+cls+'"'+(style?' style="'+style+'"':'')+'></i>'+t+'</span>';
 
 const MOVES={
-  lantio:{
-    // drawn facing +x, shown mirrored so the figure faces left like the reference photos.
-    // Hands and the balls of the feet never move; arms are always straight (shoulder stays on a circle around the hand).
-    name:'Lantion avaus',dose:'20 toistoa',mirror:true,view:[-.68,-1.02,1.36,1.12],floor:[-.66,.66],shadow:[-.05,.5],trail:'hip',work:['thigh'],ghost:true,
-    phases:[['Lantio eteen',1.3,0,1],['Suora linja',.7,1,1],['Takaisin',1.2,1,0],['Kyykky',.4,0,0]],
-    legend:LEG('','Reiden etuosa ja lonkan koukistajat venyvät')+LEG('ghost','Loppuasento')+LEG('dot','Lantion rata'),
-    steps:['Mene syvään kyykkyyn selkä suorana niin, että pakarat ovat irti maasta ja lähellä käsivarsia.','Kämmenet maahan vartalon taakse, käsivarret suorina. Kyynärpäät pysyvät lukossa koko liikkeen ajan.','Työnnä lantio eteen ja laske polvet maahan. Kädet ja jalkaterät pysyvät paikallaan, vain kantapäät nousevat.','Loppuasennossa linja polvista napaan ja leukaan on suora.','Palaa kyykkyyn. Tee 20 toistoa.'],
-    pose(s){
-      const hand=v(-.5,.03), ARM=.69, T=.5, ball=v(.12,.025);
-      const sh=add(hand,mul(dirUp(lerp(16.9,24.7,s)),ARM));
-      const c=lerp(0,-51.2,s), hip=sub(sh,mul(dirUp(c),T));       // start: back upright; end: knee-hip-shoulder in one line
-      const lift=lerp(0,50,s);                                       // heel lifts, ball of the foot stays put
-      const ankle=add(ball,cw(v(-.12,.05),lift)), heel=add(ball,cw(v(-.18,0),lift));
-      const knee=ik(ankle,hip,L.shin,L.thigh);
-      const head=add(sh,mul(dirUp(lerp(4,-48,s)),.2));
-      return {ankle,knee,hip,sh,head,el:mix(sh,hand,.5),hand,foot:[heel,ball,v(.2,.025)]};
-    }
-  },
   venytys:{
-    name:'Takareisi­venytys',dose:'60 s',view:[-.5,-1.1,1.34,1.2],floor:[-.45,.8],shadow:[.06,.36],trail:null,work:['thigh','shin'],ghost:true,
+    name:'Takareisi­venytys',dose:'2 × 60 s',min:2,view:[-.5,-1.1,1.34,1.2],floor:[-.45,.8],shadow:[.06,.36],trail:null,work:['thigh','shin'],ghost:true,
     timed:true,countdown:true,
     phases:[['Venytä',60,0,1,'Pidä jalat suorina ja peppu takana. Nytkytä kevyesti ylös ja alas, ja anna vartalon painua joka kerta vähän syvemmälle.']],
     legend:LEG('','Takareidet venyvät')+LEG('ghost','Syvin asento lopussa'),
-    steps:['Leveä haara-asento, jalkaterät hieman ulospäin.','Pidä jalat suorina. Vie peppu taakse ja taivu eteen lantiosta. Anna käsien ja pään roikkua.','Nytkytä kevyesti ylös ja alas ja painu pikkuhiljaa syvemmälle.','Jatka 60 sekuntia. Äänimerkki kertoo, kun aika on täynnä.'],
+    steps:['Leveä haara-asento, jalkaterät hieman ulospäin.','Pidä jalat suorina. Vie peppu taakse ja taivu eteen lantiosta. Anna käsien ja pään roikkua.','Nytkytä kevyesti ylös ja alas ja painu pikkuhiljaa syvemmälle.','Jatka 60 sekuntia. Äänimerkki kertoo, kun aika on täynnä.','Tee 2 sarjaa: lyhyt tauko ja uudet 60 sekuntia (paina toistoa).'],
     pose(s,ctx){
       const b=.5-.5*Math.cos(2*Math.PI*(ctx.tt||0)/1.1)*(s<1?1:0);  // the bounce, about once a second
       const ankle=v(0,.07), hip=add(ankle,mul(dirUp(-(8+5*s+1.5*b)),.899)); // legs straight: hip stays a full leg length from the ankle
@@ -89,10 +71,10 @@ const MOVES={
   silta:{
     // drawn facing +x (towards the feet), shown mirrored like the photos. Hands and heels never move, arms stay straight.
     // End: heels, knees, shoulders and hands form a near-rectangle (shins and arms vertical, thighs level).
-    name:'Siltaliike',dose:'20 toistoa',mirror:true,view:[-.38,-.97,1.5,1.07],floor:[-.32,1.08],shadow:[.42,.55],trail:'hip',work:['thigh','torso'],ghost:true,
+    name:'Siltaliike',dose:'2 × 10',min:2,mirror:true,view:[-.38,-.97,1.5,1.07],floor:[-.32,1.08],shadow:[.42,.55],trail:'hip',work:['thigh','torso'],ghost:true,
     phases:[['Ylös',1.4,0,1],['Pito',1.0,1,1],['Alas',1.2,1,0],['Ala',.5,0,0]],
     legend:LEG('','Pakarat ja keskivartalo')+LEG('ghost','Loppuasento')+LEG('dot','Lantion rata'),
-    steps:['Kämmenet maahan vartalon taakse ja kantapäät eteen. Peppu on ilmassa kämmenten kohdalla, käsivarret suorina.','Työnnä lantio eteen ja ylös. Kantapäät ja kämmenet pysyvät paikallaan.','Yläasennossa sääret ja käsivarret ovat pystysuorassa ja polvet 90° kulmassa: kantapäät, polvet, olkapäät ja kämmenet muodostavat suorakulmion.','Katse taakse ja leuka ylös.','Laske lantio rauhassa takaisin alas. Tee 20 toistoa.'],
+    steps:['Kämmenet maahan vartalon taakse ja kantapäät eteen. Peppu on ilmassa kämmenten kohdalla, käsivarret suorina.','Työnnä lantio eteen ja ylös. Kantapäät ja kämmenet pysyvät paikallaan.','Yläasennossa sääret ja käsivarret ovat pystysuorassa ja polvet 90° kulmassa: kantapäät, polvet, olkapäät ja kämmenet muodostavat suorakulmion.','Katse taakse ja leuka ylös.','Laske lantio rauhassa takaisin alas. Tee 2 sarjaa, 10 toistoa.'],
     pose(s){
       const hand=v(0,.03), ARM=.6, T=.45, SHIN=.45, THIGH=.4, ankle=v(.836,.07);
       const sh=add(hand,mul(dirUp(lerp(-4,0,s)),ARM));
@@ -106,10 +88,10 @@ const MOVES={
   kierto:{
     // FRONT view (a rotation reads only from the front). Custom renderer: two arms, two thighs, torso as a shape.
     // Phases 0-3 lift the figure's left elbow (viewer's left), phases 4-7 the other one. Knees, feet and the planted elbow never move.
-    name:'Rintarangan kierto',dose:'20 toistoa / puoli',custom:true,view:[-.62,-1.06,1.24,1.14],floor:[-.58,.58],shadow:[0,.42],trail:null,work:[],ghost:false,
+    name:'Rintarangan kierto',dose:'2 × 10 / puoli',min:3,custom:true,view:[-.62,-1.06,1.24,1.14],floor:[-.58,.58],shadow:[0,.42],trail:null,work:[],ghost:false,
     phases:[['',1.6,0,1],['',.8,1,1],['',1.4,1,0],['',.5,0,0],['',1.6,0,1],['',.8,1,1],['',1.4,1,0],['',.5,0,0]],
     legend:LEG('','Rintaranka kiertyy')+LEG('dot','Kyynärpään rata')+LEG('breath','Katse'),
-    steps:['Asetu polvillesi: polvet ja jalkaterät maassa.','Laske kyynärpäät maahan ja laita kädet ristiin niskan taakse.','Nosta toinen kyynärpää kohti kattoa kiertämällä rintarankaa. Katse seuraa kyynärpäätä.','Kaikki muu pysyy paikallaan: polvet, jalkaterät ja toinen kyynärpää.','Laske takaisin. Tee 20 toistoa per puoli vuorotellen.'],
+    steps:['Asetu polvillesi: polvet ja jalkaterät maassa.','Laske kyynärpäät maahan ja laita kädet ristiin niskan taakse.','Nosta toinen kyynärpää kohti kattoa kiertämällä rintarankaa. Katse seuraa kyynärpäätä.','Kaikki muu pysyy paikallaan: polvet, jalkaterät ja toinen kyynärpää.','Laske takaisin. Tee vuorotellen 10 toistoa per puoli, 2 sarjaa.'],
     pose(){return null},
     elbow(side,s){                                   // raised elbow swings out and up towards the ceiling
       return v(lerp(side*.17,side*.24,s)+side*.14*Math.sin(Math.PI*s),lerp(.05,.92,s));
@@ -164,10 +146,10 @@ const MOVES={
     // FRONT view, custom renderer (same depth recipe as kierto). Hands and knees never move.
     // Phases 0-3 lower the figure's shoulder on the viewer's left, phases 4-7 the other one.
     // Geometry is written for side=-1 and mirrored in x for side=+1.
-    name:'Olkapäät lattiaan',dose:'20 toistoa / puoli',custom:true,view:[-.98,-.8,1.96,.88],floor:[-.96,.96],shadow:[0,.7],trail:null,work:[],ghost:false,
+    name:'Olkapäät lattiaan',dose:'2 × 10 / puoli',min:3,custom:true,view:[-.98,-.8,1.96,.88],floor:[-.96,.96],shadow:[0,.7],trail:null,work:[],ghost:false,
     phases:[['',1.4,0,1],['',.6,1,1],['',1.2,1,0],['',.4,0,0],['',1.4,0,1],['',.6,1,1],['',1.2,1,0],['',.4,0,0]],
     legend:LEG('','Olkapää ja rintaranka avautuvat')+LEG('dot','Olkapään rata'),
-    steps:['Asetu polvillesi: polvet maassa lantion levyisinä.','Vie kämmenet maahan erittäin leveälle, käsivarret suorina.','Laske toinen olkapää lattiaan. Sen puolen käsi pysyy suorana, ja olkapään ja kyljen välinen kulma on 90°.','Toinen käsi koukistuu niin, että kyynärvarsi on lähes pystysuorassa.','Kädet ja polvet pysyvät paikallaan. Nouse takaisin ja vaihda puolta.','Tee 20 toistoa per puoli vuorotellen.'],
+    steps:['Asetu polvillesi: polvet maassa lantion levyisinä.','Vie kämmenet maahan erittäin leveälle, käsivarret suorina.','Laske toinen olkapää lattiaan. Sen puolen käsi pysyy suorana, ja olkapään ja kyljen välinen kulma on 90°.','Toinen käsi koukistuu niin, että kyynärvarsi on lähes pystysuorassa.','Kädet ja polvet pysyvät paikallaan. Nouse takaisin ja vaihda puolta.','Tee vuorotellen 10 toistoa per puoli, 2 sarjaa.'],
     UP:.42,FORE:.42,HAND:.84,   // arm .84 = shoulder-to-hand distance at start and end, so the arm is straight there
     pose(){return null},
     joints(side,s){                                   // side=-1: viewer's left shoulder goes down
@@ -217,10 +199,10 @@ const MOVES={
     // Simple 3D: x = sideways, y = up, z = away from the viewer; projection lifts far points a little.
     // Phases: 4 markers x 4 phases for one leg, then the same mirrored for the other leg.
     // Geometry is written for side=-1 (free leg on the viewer's left) and mirrored in x for side=+1.
-    name:'Nilkka­kompassi',dose:'5 kierrosta / jalka',custom:true,view:[-.84,-1.86,1.68,2.16],floor:[0,0],shadow:[0,.001],trail:null,work:[],ghost:false,
+    name:'Nilkka­kompassi',dose:'2 min yhtäjaksoisesti',min:2,custom:true,view:[-.84,-1.86,1.68,2.16],floor:[0,0],shadow:[0,.001],trail:null,work:[],ghost:false,
     phases:Array.from({length:4},()=>[['',.7,0,1],['',.35,1,1],['',.6,1,0],['',.15,0,0]]).flat(),
     legend:LEG('','Tukijalan nilkka tekee työn')+'<span><i class="sw" style="background:var(--prop)"></i>Kosketettavat merkit</span>',
-    steps:['Aseta neljä merkkiä ristiin lattialle: eteen, sivulle, taakse ja toiselle sivulle.','Seiso yhdellä jalalla merkkien keskellä.','Kosketa varpailla vuorotellen jokaista merkkiä: 1 eteen, 2 sivulle, 3 taakse ja 4 tukijalan yli toiselle sivulle.','Tukijalka pysyy maassa koko ajan, eikä vapaa jalka lepää välillä lattialla.','Tee 5 kierrosta ja vaihda jalkaa.'],
+    steps:['Aseta neljä merkkiä ristiin lattialle: eteen, sivulle, taakse ja toiselle sivulle.','Seiso yhdellä jalalla merkkien keskellä.','Kosketa varpailla vuorotellen jokaista merkkiä: 1 eteen, 2 sivulle, 3 taakse ja 4 tukijalan yli toiselle sivulle.','Tukijalka pysyy maassa koko ajan, eikä vapaa jalka lepää välillä lattialla.','Jatka yhtäjaksoisesti 2 minuuttia.'],
     cones(side){                                      // marker positions on the floor in touch order 1..4
       // like the photo: 1 in front slightly to the stance side, 3 behind slightly to the free side, so neither hides behind the stance leg
       return [[.1,-.5],[-.52,0],[-.13,.5],[.52,0]].map(([x,z])=>({x:-side*x,y:0,z}));
@@ -283,11 +265,11 @@ const MOVES={
   },
   kuula:{
     // side view, facing +x. Ball of the foot never moves; the heel rotates up around it. Free leg bent behind.
-    name:'Nilkkakuula',dose:'10 / jalka × 2 sarjaa',view:[-.66,-2.06,1.34,2.14],floor:[-.6,.62],shadow:[.02,.24],trail:null,work:['shin'],ghost:true,
+    name:'Nilkkakuula',dose:'8 / jalka × 2 sarjaa',min:3,view:[-.66,-2.06,1.34,2.14],floor:[-.6,.62],shadow:[.02,.24],trail:null,work:['shin'],ghost:true,
     phases:[['Ylös',.9,0,1],['Pito',2,1,1],['Alas',1.1,1,0],['',.5,0,0]],
     legend:LEG('','Pohje tekee työn')+LEG('ghost','Yläasento'),
     msg(ctx){return ctx.phase===1?'Pidä 2 s':''},
-    steps:['Seiso yhdellä jalalla kahvakuula kädessä. Toinen jalka on koukussa irti maasta.','Nouse päkiälle niin korkealle kuin pystyt.','Pidä yläasennossa 2 sekuntia.','Laske kantapää hallitusti takaisin alas.','Tee 10 toistoa per jalka, 2 sarjaa.'],
+    steps:['Seiso yhdellä jalalla kahvakuula kädessä. Toinen jalka on koukussa irti maasta.','Nouse päkiälle niin korkealle kuin pystyt.','Pidä yläasennossa 2 sekuntia.','Laske kantapää hallitusti takaisin alas.','Tee 8 toistoa per jalka, 2 sarjaa.'],
     pose(s){
       const ball=v(.08,.025), lift=lerp(0,50,s);
       const heel=add(ball,cw(v(-.19,0),lift)), ankle=add(ball,cw(v(-.14,.08),lift)), toe=v(.16,.025);
@@ -317,7 +299,7 @@ const MOVES={
   mahalonkka:{
     // Seen from the feet end, camera a little raised, with perspective: the body lies on a mat away from the viewer
     // and gets smaller with distance. Knees never move. Heels sit right on top of the shins, soles to the ceiling.
-    name:'Maha-Lonkka',dose:'2 × 15 toistoa',custom:true,view:[-.6,-1.12,1.2,1.2],floor:[0,0],shadow:[0,.001],trail:null,work:[],ghost:false,
+    name:'Maha-Lonkka',dose:'2 × 15 toistoa',min:2,custom:true,view:[-.6,-1.12,1.2,1.2],floor:[0,0],shadow:[0,.001],trail:null,work:[],ghost:false,
     phases:[['',1.2,0,1],['',2,1,1],['',1.2,1,0],['',.5,0,0]],
     msg(ctx){return ctx.phase===1?'Pidä 2 s':''},
     legend:LEG('','Lonkat tekevät työn')+'<span><i class="sw" style="background:var(--breath)"></i>Kuminauha nilkoissa</span>',
@@ -363,7 +345,7 @@ const MOVES={
   kuulakierros:{
     // Front view, raised camera. Heels ~15 cm apart, toes out, knees wide. Forearms rest on the inner thighs and the bell
     // hangs between the legs, so the whole package moves together. The pelvis draws a small circle, twice the same way per loop.
-    name:'Kyykky­Nilkka-Kuula­Kierros',dose:'5 / suunta × 3',custom:true,view:[-.56,-1.12,1.12,1.22],floor:[0,0],shadow:[0,.001],trail:null,work:[],ghost:false,
+    name:'Kyykky­Nilkka-Kuula­Kierros',dose:'5 / suunta × 3',min:3,custom:true,view:[-.56,-1.12,1.12,1.22],floor:[0,0],shadow:[0,.001],trail:null,work:[],ghost:false,
     phases:[['',2.6,0,1],['',2.6,0,1]],
     legend:LEG('','Nilkat tekevät työn')+LEG('dot','Lantion kiertorata'),
     steps:['Mene syvään kyykkyyn kantapäät noin 15 cm päässä toisistaan ja varpaat hieman ulospäin.','Pidä kahvakuulaa sarvista jalkojen välissä. Käsivarret nojaavat reisien sisäsyrjiin.','Jalkaterät pysyvät paikallaan. Kierrä polvia ja lantiota ympyrää niin laajasti kuin pystyt, ja pidä koko paketti kasassa.','Tee 5 kierrosta yhteen suuntaan ja 5 toiseen. Se on yksi toisto.','Tee 3 toistoa.'],
@@ -413,10 +395,10 @@ const MOVES={
   ojennus:{
     // Side view, drawn facing +x and mirrored to face left like the photo. Tabletop: hand under shoulder, knee under hip.
     // Phases 0-3 lift the near leg, 4-7 the far one (dimmer, behind the body). The knee stays at 90°.
-    name:'Lonkka­Nilkka-Ojennus',dose:'15 / puoli × 2',custom:true,mirror:true,view:[-.7,-1.08,1.56,1.12],floor:[-.68,.84],shadow:[.08,.62],trail:null,work:[],ghost:false,
+    name:'Lonkka­Nilkka-Ojennus',dose:'10 / puoli × 2',min:3,custom:true,mirror:true,view:[-.7,-1.08,1.56,1.12],floor:[-.68,.84],shadow:[.08,.62],trail:null,work:[],ghost:false,
     phases:[['',1.1,0,1],['',.6,1,1],['',1.0,1,0],['',.35,0,0],['',1.1,0,1],['',.6,1,1],['',1.0,1,0],['',.35,0,0]],
     legend:LEG('','Lonkka ja pakara tekevät työn'),
-    steps:['Asetu nelinkontin: kämmenet olkapäiden alla ja polvet lantion alla, niin että kämmen, olkapää, lantio ja polvi muodostavat suorakulmion.','Nosta toinen polvi ylös sivulle ja taakse ja käännä lantiota auki.','Polvi pysyy 90° kulmassa, ja kaikki muu pysyy paikallaan.','Laske polvi takaisin ja vaihda puolta.','Tee 15 toistoa per puoli, 2 kierrosta.'],
+    steps:['Asetu nelinkontin: kämmenet olkapäiden alla ja polvet lantion alla, niin että kämmen, olkapää, lantio ja polvi muodostavat suorakulmion.','Nosta toinen polvi ylös sivulle ja taakse ja käännä lantiota auki.','Polvi pysyy 90° kulmassa, ja kaikki muu pysyy paikallaan.','Laske polvi takaisin ja vaihda puolta.','Tee 10 toistoa per puoli, 2 kierrosta.'],
     pose(){return null},
     leg(s){                                            // returns knee/ankle/toe for a lift amount s (0 = on the floor)
       const a=Math.sin(Math.PI*s)*.06;
@@ -445,10 +427,10 @@ const MOVES={
   rullutin:{
     // Side view, drawn facing +x and mirrored to face left. Knees hover; the roller lies between the thighs (its length
     // runs front to back, so it peeks out on both sides of the near thigh). Knees rise and drop in turn; the roller follows.
-    name:'Rullutin reisien välissä',dose:'15 / puoli',custom:true,mirror:true,view:[-.6,-1.06,1.46,1.1],floor:[-.56,.8],shadow:[.1,.6],trail:null,work:[],ghost:false,
+    name:'Rullutin reisien välissä',dose:'15 / puoli × 2',min:2,custom:true,mirror:true,view:[-.6,-1.06,1.46,1.1],floor:[-.56,.8],shadow:[.1,.6],trail:null,work:[],ghost:false,
     phases:[['',1.1,0,1],['',.25,1,1],['',1.1,1,0],['',.25,0,0]],
     legend:LEG('','Reisien sisäosat puristavat')+'<span><i class="sw" style="background:var(--prop)"></i>Foam roller</span>',
-    steps:['Asetu nelinkontin: kämmenet olkapäiden alla ja polvet lantion alla.','Nosta polvet irti maasta ja purista foam roller reisien väliin.','Kallista lantiota vuorotellen puolelta toiselle: toinen polvi nousee ja toinen laskee, ja roller rullaa reisien välissä ylös ja alas.','Selkä ja lantio pysyvät paikallaan.','Tee 15 toistoa per puoli.'],
+    steps:['Asetu nelinkontin: kämmenet olkapäiden alla ja polvet lantion alla.','Nosta polvet irti maasta ja purista foam roller reisien väliin.','Kallista lantiota vuorotellen puolelta toiselle: toinen polvi nousee ja toinen laskee, ja roller rullaa reisien välissä ylös ja alas.','Selkä ja lantio pysyvät paikallaan.','Tee 15 toistoa per puoli, 2 sarjaa.'],
     pose(){return null},
     init(back,front){
       const farG=el('g',{opacity:.42},back);
@@ -482,7 +464,7 @@ const MOVES={
     // Part 1: side to the wall on the front-leg side; a roller between the outside of the front knee and the wall.
     // Part 2: bell at the chest; going down the pelvis and chest turn towards the front-leg side.
     // In both the pelvis drops straight down; the feet never move.
-    name:'Yhden jalan kyykyt',dose:'10 / vaihe / jalka',custom:true,view:[-.66,-1.6,1.32,1.7],floor:[0,0],shadow:[0,.001],trail:null,work:[],ghost:false,
+    name:'Yhden jalan kyykyt',dose:'10 / vaihe / jalka',min:3,custom:true,view:[-.66,-1.6,1.32,1.7],floor:[0,0],shadow:[0,.001],trail:null,work:[],ghost:false,
     parts:[{name:'Vaihe 1: seinä ja rulla',phases:[['',1.4,0,1],['',.3,1,1],['',1.2,1,0],['',.5,0,0]]},
            {name:'Vaihe 2: kuula ja kierto',phases:[['',1.4,0,1],['',.3,1,1],['',1.2,1,0],['',.5,0,0]]}],
     phases:null,
@@ -557,10 +539,10 @@ const MOVES={
   takareisi2:{
     // Mostly front view (camera turned 72°): the person faces +x towards the viewer; front leg on the z<0 side, bell in the other hand.
     // Both feet stay put. Hinge forward and rotate: the bell travels from beside the hip to the outside of the front foot.
-    name:'KuulaTakareisi Venyy ja vahvistuu',dose:'8 / puoli × 3',custom:true,view:[-.62,-1.72,1.34,1.84],floor:[0,0],shadow:[0,.001],trail:null,work:[],ghost:false,
+    name:'KuulaTakareisi Venyy ja vahvistuu',dose:'8 / puoli × 2',min:2,custom:true,view:[-.62,-1.72,1.34,1.84],floor:[0,0],shadow:[0,.001],trail:null,work:[],ghost:false,
     phases:[['',1.6,0,1],['',.4,1,1],['',1.3,1,0],['',.5,0,0]],
     legend:LEG('','Etujalan takareisi venyy ja tekee työn')+LEG('dot','Kahvakuulan rata'),
-    steps:['Toinen jalka edessä polvi hieman koukussa, toinen takana kantapää ilmassa. Ryhdikäs asento.','Pidä kahvakuulaa etujalan vastakkaisessa kädessä.','Jalat pysyvät paikallaan. Kumarru eteen lantiosta ja vie kuula kiertäen kohti etujalkaa.','Yläasennossa kuula on lantion vieressä, ala-asennossa etujalan toisella puolella.','Nouse takaisin ryhdikkääseen asentoon.','Tee 8 toistoa per puoli, 3 sarjaa.'],
+    steps:['Toinen jalka edessä polvi hieman koukussa, toinen takana kantapää ilmassa. Ryhdikäs asento.','Pidä kahvakuulaa etujalan vastakkaisessa kädessä.','Jalat pysyvät paikallaan. Kumarru eteen lantiosta ja vie kuula kiertäen kohti etujalkaa.','Yläasennossa kuula on lantion vieressä, ala-asennossa etujalan toisella puolella.','Nouse takaisin ryhdikkääseen asentoon.','Tee 8 toistoa per puoli, 2 sarjaa.'],
     pj:camYaw(72,.25,.2),
     pose(){return null},
     joints(s){
@@ -612,10 +594,10 @@ const MOVES={
     // Lying on the back, seen from the side and a little above (far side = higher and dimmer). Head on the left.
     // Far leg holds the block straight up and never moves. Near leg and the far (block side) arm lower to the floor
     // together: the leg towards the feet, the arm over the head. The near arm rests on the floor.
-    name:'JoogaBlokki - tasapaino',dose:'10 / puoli × 3',custom:true,view:[-1.04,-1.4,2.12,1.5],floor:[0,0],shadow:[0,.001],trail:null,work:[],ghost:false,
+    name:'JoogaBlokki - tasapaino',dose:'8 / puoli × 2',min:3,custom:true,view:[-1.04,-1.4,2.12,1.5],floor:[0,0],shadow:[0,.001],trail:null,work:[],ghost:false,
     phases:[['',1.6,0,1],['',.4,1,1],['',1.4,1,0],['',.6,0,0]],
     legend:LEG('','Keskivartalo pitää tasapainon')+'<span><i class="sw" style="background:var(--breath)"></i>Joogablokki</span>',
-    steps:['Makaa selällään. Nosta molemmat jalat suoriksi kohti kattoa.','Aseta joogablokki toisen jalkapohjan päälle.','Blokin puoleinen käsi osoittaa kattoon, toinen käsi lepää lattialla vartalon vieressä.','Laske ylhäällä oleva käsi pään yli ja vapaa jalka yhtä aikaa kohti lattiaa, ja nosta ne takaisin ylös.','Blokin jalka pysyy koko ajan paikallaan, eikä alaselkä irtoa lattiasta.','Tee 10 toistoa per puoli, 3 kierrosta.'],
+    steps:['Makaa selällään. Nosta molemmat jalat suoriksi kohti kattoa.','Aseta joogablokki toisen jalkapohjan päälle.','Blokin puoleinen käsi osoittaa kattoon, toinen käsi lepää lattialla vartalon vieressä.','Laske ylhäällä oleva käsi pään yli ja vapaa jalka yhtä aikaa kohti lattiaa, ja nosta ne takaisin ylös.','Blokin jalka pysyy koko ajan paikallaan, eikä alaselkä irtoa lattiasta.','Tee 8 toistoa per puoli, 2 kierrosta.'],
     pj:persp(.25,.4,.6),
     pose(){return null},
     init(back,front){
@@ -667,10 +649,10 @@ const MOVES={
     // Side view, drawn facing +x and mirrored to face left. Half kneeling: back knee and back foot on the floor, front foot flat.
     // Start: front heel, front knee, hip and back knee make a square. The floor contacts never move.
     // The pelvis pushes forward (hip swings around the planted back knee), arms sweep up overhead, gaze to the ceiling.
-    name:'Lantiorangan avaus',dose:'20 / puoli × 2',custom:true,mirror:true,view:[-.66,-1.86,1.36,1.94],floor:[-.64,.7],shadow:[.02,.6],trail:null,work:[],ghost:false,
+    name:'Lantiorangan avaus',dose:'15 / puoli',min:3,custom:true,mirror:true,view:[-.66,-1.86,1.36,1.94],floor:[-.64,.7],shadow:[.02,.6],trail:null,work:[],ghost:false,
     phases:[['',1.2,0,1],['',.4,1,1],['',1.0,1,0],['',.4,0,0]],
     legend:LEG('','Takajalan lonkan koukistajat venyvät'),
-    steps:['Asetu toispolviasentoon: etujalan kantapää maassa, takajalan polvi maassa.','Alkuasennossa etujalan kantapää, etupolvi, lantio ja takapolvi muodostavat neliön. Kädet roikkuvat suorina alas.','Työnnä lantio eteen, nosta kädet suorina ylös ja katso kattoon.','Maassa olevat kohdat pysyvät täysin paikallaan. Palaa alkuasentoon.','Tee 20 toistoa per puoli, 2 sarjaa.'],
+    steps:['Asetu toispolviasentoon: etujalan kantapää maassa, takajalan polvi maassa.','Alkuasennossa etujalan kantapää, etupolvi, lantio ja takapolvi muodostavat neliön. Kädet roikkuvat suorina alas.','Työnnä lantio eteen, nosta kädet suorina ylös ja katso kattoon.','Maassa olevat kohdat pysyvät täysin paikallaan. Palaa alkuasentoon.','Tee 15 toistoa per puoli.'],
     pose(){return null},
     init(back,front){
       const farG=el('g',{opacity:.45},back);
@@ -697,7 +679,7 @@ const MOVES={
   siltapolvi:{
     // Side view, mirrored to face left. Kneeling, toes tucked, hands holding the heels with the shoulders turned out.
     // The hands and everything on the floor stay put; the pelvis pushes forward, the chest lifts and the gaze goes to the ceiling.
-    name:'Silta polvillaan',dose:'2 × 10',custom:true,mirror:true,view:[-.84,-1.34,1.42,1.42],floor:[-.8,.4],shadow:[-.2,.5],trail:null,work:[],ghost:false,
+    name:'Silta polvillaan',dose:'2 × 10',min:2,custom:true,mirror:true,view:[-.84,-1.34,1.42,1.42],floor:[-.8,.4],shadow:[-.2,.5],trail:null,work:[],ghost:false,
     phases:[['',1.3,0,1],['',.5,1,1],['',1.1,1,0],['',.5,0,0]],
     msg(){return 'Hartiat ulospäin kierrettyinä'},
     legend:LEG('','Lonkan koukistajat ja etureidet venyvät')+'<span><i class="sw" style="background:var(--breath)"></i>Hartioiden ulkokierto</span>',
@@ -737,7 +719,7 @@ const MOVES={
   seinaenkeli:{
     // Front view, back against the wall. Elbows stay at 90° the whole time (corner marks). From elbows at the ribs
     // the arms slide up the wall until the fists meet above the head. The low back stays on the wall (orange cue).
-    name:'Seinäenkeli',dose:'2 × 15',custom:true,view:[-.72,-1.94,1.44,1.34],floor:[0,0],shadow:[0,.001],trail:null,work:[],ghost:false,
+    name:'Seinäenkeli',dose:'2 × 15',min:2,custom:true,view:[-.72,-1.94,1.44,1.34],floor:[0,0],shadow:[0,.001],trail:null,work:[],ghost:false,
     phases:[['',1.8,0,1],['',.3,1,1],['',1.8,1,0],['',.3,0,0]],
     msg(){return 'Alaselkä kiinni seinässä koko ajan'},
     legend:LEG('','Kyynärpäät 90° koko ajan')+'<span><i class="sw" style="background:var(--track)"></i>Seinä</span>',
@@ -767,10 +749,10 @@ const MOVES={
   sivuojennus:{
     // Back view, kneeling. Hands at the temples, elbows out. The torso bends to one side: the upper arm reaches up and over,
     // the lower arm reaches down towards the floor. Then the other side. Knees and feet never move.
-    name:'Selkä käsiojennukset',dose:'15 / puoli × 3',custom:true,view:[-.82,-1.52,1.64,1.62],floor:[0,0],shadow:[0,.001],trail:null,work:[],ghost:false,
+    name:'Selkä käsiojennukset',dose:'10 / puoli × 2',min:3,custom:true,view:[-.82,-1.52,1.64,1.62],floor:[0,0],shadow:[0,.001],trail:null,work:[],ghost:false,
     phases:[['',1.4,0,1],['',.4,1,1],['',1.2,1,0],['',.3,0,0],['',1.4,0,-1],['',.4,-1,-1],['',1.2,-1,0],['',.3,0,0]],
     legend:LEG('','Kylki venyy')+'<span><i class="sw" style="background:var(--breath)"></i>Käsien suunta</span>',
-    steps:['Asetu polvillesi, polvet lantion levyisesti.','Vie kädet ohimoille, kyynärpäät sivuille koukkuun.','Taivuta ylävartaloa sivulle: ylempi käsi ojentuu pään yli ja alempi käsi kohti lattiaa.','Palaa keskelle ja tee sama toiselle puolelle.','Lantio ja polvet pysyvät paikallaan.','Tee 15 toistoa per puoli, 3 kierrosta.'],
+    steps:['Asetu polvillesi, polvet lantion levyisesti.','Vie kädet ohimoille, kyynärpäät sivuille koukkuun.','Taivuta ylävartaloa sivulle: ylempi käsi ojentuu pään yli ja alempi käsi kohti lattiaa.','Palaa keskelle ja tee sama toiselle puolelle.','Lantio ja polvet pysyvät paikallaan.','Tee 10 toistoa per puoli, 2 kierrosta.'],
     pose(){return null},
     init(back,front){
       this.mat=el('polygon',{fill:'var(--track)'},back);polyW(this.mat,[v(-.62,-.12),v(.62,-.12),v(.5,.12),v(-.5,.12)]);
@@ -808,11 +790,11 @@ const MOVES={
     // Phases 0-3: the outer (near) arm swings back level with the shoulder, the chest opens to the viewer, then returns.
     // Phases 4-7: the wall arm sweeps along the wall like a clock hand, up and then back; the chest turns to the wall.
     // Gaze follows the moving hand (dotted line). Legs and hips never move.
-    name:'Jousiampuja',dose:'10 / puoli × 2',custom:true,view:[-.92,-1.86,1.86,1.96],floor:[0,0],shadow:[0,.001],trail:null,work:[],ghost:false,
+    name:'Jousiampuja',dose:'10 / puoli',min:3,custom:true,view:[-.92,-1.86,1.86,1.96],floor:[0,0],shadow:[0,.001],trail:null,work:[],ghost:false,
     phases:[['',1.6,0,1],['',.5,1,1],['',1.3,1,0],['',.4,0,0],['',2.2,0,1],['',.5,1,1],['',1.8,1,0],['',.4,0,0]],
     msg(ctx){return ctx.phase===3||ctx.phase===7?'':'Katse seuraa kättä'},
     legend:LEG('','Rintaranka kiertyy')+'<span><i class="sw" style="background:var(--breath)"></i>Käden rata ja katse</span>',
-    steps:['Asetu toispolviseisontaan kylki seinää vasten.','Ojenna molemmat kädet suoraan eteen olkapäiden korkeudelle.','Vie seinästä kauempana oleva käsi vaakatasossa taakse. Katse seuraa kättä, kaikki muu pysyy paikallaan.','Palauta käsi eteen toisen käden viereen.','Vie seinän puoleinen käsi seinää pitkin kuin kellon viisari: ensin ylös ja sitten taakse. Katse seuraa koko ajan.','Palauta käsi eteen. Tee 10 toistoa per puoli, 2 kierrosta.'],
+    steps:['Asetu toispolviseisontaan kylki seinää vasten.','Ojenna molemmat kädet suoraan eteen olkapäiden korkeudelle.','Vie seinästä kauempana oleva käsi vaakatasossa taakse. Katse seuraa kättä, kaikki muu pysyy paikallaan.','Palauta käsi eteen toisen käden viereen.','Vie seinän puoleinen käsi seinää pitkin kuin kellon viisari: ensin ylös ja sitten taakse. Katse seuraa koko ajan.','Palauta käsi eteen. Tee 10 toistoa per puoli.'],
     pj:persp(.25,.32,.22),
     zc:.14, zw:.42,
     pose(){return null},
@@ -866,7 +848,7 @@ const MOVES={
     }
   },
   hengitys:{
-    name:'90/90-hengitys',dose:'2 kierrosta',view:[-.9,-1.0,1.98,1.08],floor:[-.86,1.04],shadow:[.2,.6],trail:null,work:['thigh'],ghost:false,
+    name:'90/90-hengitys',dose:'2 kierrosta',min:2,view:[-.9,-1.0,1.98,1.08],floor:[-.86,1.04],shadow:[.2,.6],trail:null,work:['thigh'],ghost:false,
     hide:['torso'],timed:true,rounds:2,
     // s: 0 = lungs full (chest open), 1 = fully exhaled (ribs down, sides braced)
     phases:[
@@ -1027,6 +1009,7 @@ window.Liikkeet={
   keys:Object.keys(MOVES),
   name:k=>MOVES[k]?MOVES[k].name.replace(/\u00ad/g,''):k,
   dose:k=>MOVES[k]&&MOVES[k].dose||'',
+  min:k=>MOVES[k]&&MOVES[k].min||0,      // planned duration in minutes (not shown; presets the duration slider)
   show(k){if(!MOVES[k])return;active=true;setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches);setMove(k);
     if(!rafOn){rafOn=true;requestAnimationFrame(n=>{last=n;loop(n)})}},
   stop(){active=false}
